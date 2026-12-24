@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="285" viewBox="0 0 1200 285" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="285" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060A14"/>
+      <stop offset="55%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#0F1E36"/>
+    </linearGradient>
+    <radialGradient id="gBlue" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(990 120) rotate(20) scale(360 220)">
+      <stop offset="0%" stop-color="#26A5E4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#26A5E4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gGold" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 60) rotate(18) scale(380 200)">
+      <stop offset="0%" stop-color="#F5A524" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#F5A524" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F5A524"/>
+      <stop offset="60%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <style>
+      .sans { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="283.5" rx="18" fill="url(#bg)" stroke="#24344D" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1198" height="283" rx="18" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1198" height="283" rx="18" fill="url(#gBlue)"/>
+  <rect x="1" y="1" width="1198" height="283" rx="18" fill="url(#gGold)"/>
+  <rect x="48" y="0" width="220" height="3" rx="1.5" fill="url(#accent)"/>
+
+  <!-- Left content -->
+  <g transform="translate(54, 50)">
+    <rect x="0" y="0" width="268" height="26" rx="13" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <circle cx="15" cy="13" r="3.5" fill="#34D399"/>
+    <text x="26" y="17" class="mono" font-size="11" fill="#CBD5E1" letter-spacing="0.4">PRODUCTION  •  LINUX SYSTEMD</text>
+
+    <text x="0" y="82" class="sans" font-size="44" font-weight="800" fill="#F8FAFC" letter-spacing="-0.8">Telegram Self-Bot</text>
+    <rect x="2" y="96" width="136" height="4" rx="2" fill="url(#accent)"/>
+
+    <text x="2" y="130" class="sans" font-size="17" font-weight="500" fill="#CBD5E1">Async PHP userbot for group security, P2P trade trust, live</text>
+    <text x="2" y="153" class="sans" font-size="17" font-weight="500" fill="#CBD5E1">market conversion, AI tooling &amp; automated CI/CD delivery.</text>
+
+    <g transform="translate(0, 174)" class="mono" font-size="11.5">
+      <rect x="0" y="0" width="94" height="27" rx="7" fill="#132038" stroke="#1E293B"/>
+      <text x="47" y="17.5" text-anchor="middle" fill="#FCD34D">PHP 8.2+</text>
+
+      <rect x="104" y="0" width="136" height="27" rx="7" fill="#132038" stroke="#1E293B"/>
+      <text x="172" y="17.5" text-anchor="middle" fill="#38BDF8">MadelineProto 8.4</text>
+
+      <rect x="250" y="0" width="94" height="27" rx="7" fill="#132038" stroke="#1E293B"/>
+      <text x="297" y="17.5" text-anchor="middle" fill="#34D399">Amphp v3</text>
+
+      <rect x="354" y="0" width="132" height="27" rx="7" fill="#132038" stroke="#1E293B"/>
+      <text x="420" y="17.5" text-anchor="middle" fill="#CBD5E1">GitHub Actions</text>
+    </g>
+  </g>
+
+  <!-- Right vector badge: Event node graphic -->
+  <g transform="translate(835, 42)">
+    <!-- Connection lines -->
+    <line x1="150" y1="100" x2="55" y2="38" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <line x1="150" y1="100" x2="255" y2="38" stroke="#F5A524" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <line x1="150" y1="100" x2="55" y2="164" stroke="#34D399" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <line x1="150" y1="100" x2="255" y2="164" stroke="#818CF8" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+    <!-- Outer satellites -->
+    <rect x="2" y="16" width="106" height="44" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <text x="55" y="42" text-anchor="middle" class="mono" font-size="11.5" fill="#7DD3FC">RBAC + Raid</text>
+
+    <rect x="202" y="16" width="106" height="44" rx="10" fill="#0F172A" stroke="#F5A524" stroke-opacity="0.5"/>
+    <text x="255" y="42" text-anchor="middle" class="mono" font-size="11.5" fill="#FCD34D">Market APIs</text>
+
+    <rect x="2" y="142" width="106" height="44" rx="10" fill="#0F172A" stroke="#34D399" stroke-opacity="0.5"/>
+    <text x="55" y="168" text-anchor="middle" class="mono" font-size="11.5" fill="#6EE7B7">Trust Score</text>
+
+    <rect x="202" y="142" width="106" height="44" rx="10" fill="#0F172A" stroke="#818CF8" stroke-opacity="0.5"/>
+    <text x="255" y="168" text-anchor="middle" class="mono" font-size="11.5" fill="#C7D2FE">AI &amp; Media</text>
+
+    <!-- Center hub -->
+    <circle cx="150" cy="100" r="46" fill="#0B192C" stroke="#26A5E4" stroke-width="2"/>
+    <circle cx="150" cy="100" r="36" fill="#132642"/>
+    <!-- Paper plane icon -->
+    <path d="M134 99.5L164 87L156.5 113L147.5 104.5L156 95.5L143.5 102L134 99.5Z" fill="#38BDF8"/>
+  </g>
+</svg>

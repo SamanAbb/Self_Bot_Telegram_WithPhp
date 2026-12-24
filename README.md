@@ -1,78 +1,173 @@
-# Telegram Self-Bot (PHP / MadelineProto)
+<div align="center">
+  <img src="assets/banner.svg" width="100%" alt="Telegram Self-Bot — Async PHP & MadelineProto" />
+</div>
 
-![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
-![MadelineProto](https://img.shields.io/badge/MadelineProto-8.4-26A5E4?logo=telegram&logoColor=white)
-![Async](https://img.shields.io/badge/Runtime-Amphp%20v3-blue)
-![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
+<br/>
 
-An asynchronous, event-driven Telegram Userbot (Self-Bot) built with **PHP 8.2+**, **MadelineProto 8**, and **Amphp v3**. Designed for high-throughput group moderation, peer-to-peer trade safety, live currency/crypto conversion, AI utilities, and 24/7 production deployment on Linux VPS via `systemd` and GitHub Actions CI/CD.
+<div align="center">
+  <a href="https://github.com/SamanAbb/Self_Bot_Telegram_WithPhp/actions/workflows/deploy.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/SamanAbb/Self_Bot_Telegram_WithPhp/deploy.yml?branch=main&style=for-the-badge&label=CI%2FCD&color=34D399&labelColor=0F172A" alt="CI/CD Status" />
+  </a>
+  <img src="https://img.shields.io/badge/PHP-8.2%2B-F5A524?style=for-the-badge&logo=php&logoColor=white&labelColor=0F172A" alt="PHP" />
+  <img src="https://img.shields.io/badge/MadelineProto-8.4-26A5E4?style=for-the-badge&logo=telegram&logoColor=white&labelColor=0F172A" alt="MadelineProto" />
+  <img src="https://img.shields.io/badge/Runtime-Amphp%20v3-38BDF8?style=for-the-badge&labelColor=0F172A" alt="Amphp v3" />
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-CBD5E1?style=for-the-badge&labelColor=0F172A" alt="MIT License" />
+  </a>
+</div>
 
----
-
-## Key Features
-
-### Group Security & Moderation
-- **4-Tier Permission System (`.setperm`, `.delperm`, `.perms`):** Granular role-based access control separating owner-only actions from delegated group moderators, with full audit logging (`.loga`).
-- **Staged Anti-Spam & Profanity Filter (`.antispam`, `.addbad`, `.delbad`):** Whole-word matching and flood detection with progressive penalties (delete + warn -> 10m mute -> ban), automatically skipping group admins.
-- **Admin Anti-Betrayal / Anti-Raid (`.antiraid`):** Monitors `ChannelParticipant` ban events in real time; automatically demotes rogue admins who mass-ban members (`3+ bans / 30s`) and alerts both the group and owner's Saved Messages.
-- **Per-Group Isolation (`.addgroup`, `.delgroup`, `.groups`):** Moderation, reputation, escrow lists, rules, and anti-spam are strictly scoped per registered group.
-- **Smart Auto-Delete Timer (`.autodel`, `.digibot`):** Automatically cleans up bot replies, command triggers, and designated third-party bot messages on a configurable timer.
-
-### Trade Safety & Reputation Engine
-- **Tabar / Scammer Blacklist (`.scam`, `.unscam`, `.scamlist`, `.check`):** Links Telegram numeric IDs, `@usernames`, and 16-digit bank card numbers (normalized across spaces/dashes) per group.
-- **Matter/Antimatter Reputation System (`.rep`, `.unrep`, `.profile`, `.points`):** Net balance (`0..5`) where positive and negative points cancel each other out, complete with visual progress bars, custom tier labels, quick `+1`/`-1` reply shortcuts, and sorted group leaderboards.
-- **Structured Escrow & Rules (`.setvaset`, `.delvaset`, `.vaset`, `.setrules`, `.rules`):** Clean numbered escrow directory per group.
-
-### Live Market & Personal Productivity
-- **Live Currency & Crypto Engine (`.arz`, `.price`, `قیمت`):** Async multi-source aggregator (Nobitex orderbook for live USDT/Toman, ExchangeRate API for fiat, CoinGecko for crypto) with built-in amount conversion (`50 ترون`, `100 usdt`) and 20s auto-delete.
-- **Sleep / AFK Mode (`.imsleep`, `.imwokeup`):** Anti-spam-protected auto-reply (30-minute per-user cooldown, ignores bots) for DMs and group mentions/replies, forwarding structured cards with direct message links to Saved Messages.
-- **AI & Media Tools (`.gpt`, `.stt`, `.image`, `.yt`, `.ig`, `.summary`, `.sentiment`):** Groq-powered chat & Whisper voice transcription, Stable Horde image generation, and `yt-dlp`/`ffmpeg` media downloads.
+<p align="center">
+  <strong>Production-hardened, asynchronous Telegram Userbot (Self-Bot)</strong> built for group moderation, P2P trade safety, real-time currency/crypto conversion, AI workflows, and automated VPS deployment.
+</p>
 
 ---
 
-## Security Architecture
+## Architecture
 
-- **Zero Secrets in Source:** All API keys, Telegram credentials, and proxy settings live exclusively in `config.php` (gitignored), with `config.example.php` provided as a template.
-- **SSRF & DoS Prevention:** `.yt` and `.ig` enforce strict HTTPS domain allowlists, block private/loopback/cloud-metadata IP ranges (`FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE`), cap file sizes (`50M` / `20MB`), and rate-limit concurrent heavy jobs.
-- **Atomic File Storage:** JSON persistence uses atomic temp-file writes with `0600` file permissions.
-- **Least-Privilege Production Runtime:** Runs under a dedicated unprivileged `selfbot` user with `systemd` (`NoNewPrivileges=true`, `PrivateTmp=true`, `Restart=always`) behind `ufw`.
+<div align="center">
+  <img src="assets/architecture.svg" width="100%" alt="System Architecture & CI/CD Flow" />
+</div>
 
 ---
 
-## Quick Setup
+## Core Capabilities
 
-### 1. Local / Server Configuration
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Group Security &amp; RBAC</h3>
+      <ul>
+        <li><strong>4-Tier Permission Engine</strong> (<code>.setperm</code>, <code>.delperm</code>, <code>.perms</code>) with owner-only audit logs (<code>.loga</code>).</li>
+        <li><strong>Staged Anti-Spam</strong> with whole-word profanity filtering and progressive penalties (warn → 10m mute → ban).</li>
+        <li><strong>Admin Anti-Raid</strong> listening to <code>ChannelParticipant</code> updates — auto-demotes rogue admins (<code>3+ bans / 30s</code>) and alerts Saved Messages.</li>
+        <li><strong>Per-Group Isolation</strong> (<code>.addgroup</code>, <code>.delgroup</code>, <code>.groups</code>) &amp; configurable <strong>Auto-Delete Timer</strong> (<code>.autodel</code>, <code>.digibot</code>).</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Trade Trust &amp; Live Markets</h3>
+      <ul>
+        <li><strong>Matter/Antimatter Reputation</strong> (<code>0..5</code>) — positive &amp; negative scores cancel out cleanly, with progress bars, tier labels &amp; leaderboards (<code>.points</code>).</li>
+        <li><strong>Multi-Identifier Blacklist</strong> (<code>.scam</code>, <code>.check</code>) linking numeric IDs, <code>@usernames</code> &amp; normalized 16-digit card numbers per group.</li>
+        <li><strong>Numbered Escrow &amp; Rules</strong> (<code>.setvaset</code>, <code>.delvaset</code>, <code>.vaset</code>, <code>.rules</code>) scoped independently per chat.</li>
+        <li><strong>Async Market Engine</strong> (<code>.arz</code>, <code>.price</code>, <code>50 ترون</code>) combining Nobitex, ExchangeRate &amp; CoinGecko with 20s auto-delete.</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Personal &amp; Sleep Mode</h3>
+      <ul>
+        <li><strong>AFK / Sleep Mode</strong> (<code>.imsleep</code>, <code>.imwokeup</code>) with 30-min anti-spam cooldown, bot filtering &amp; structured Saved Messages cards with direct message links.</li>
+        <li><strong>Real RTT Ping</strong> (<code>/ping</code>, <code>.ping</code>) measuring live Telegram DC round-trip latency in milliseconds.</li>
+        <li><strong>User Lookup</strong> (<code>.user</code>, <code>.whois</code>, <code>.id &lt;id&gt;</code>) resolving names, usernames &amp; profile links from numeric IDs.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>AI, Media &amp; Games</h3>
+      <ul>
+        <li><strong>Groq Integration</strong> — fast LLM chat (<code>.gpt</code> with anti-spam ban), Whisper STT (<code>.stt</code>), chat summary &amp; sentiment analysis.</li>
+        <li><strong>Image &amp; Media Tools</strong> — Stable Horde image generation (<code>.image</code>) and SSRF-safe <code>yt-dlp</code>/<code>ffmpeg</code> downloaders (<code>.yt</code>, <code>.ig</code>).</li>
+        <li><strong>Chain-Word Game</strong> (<code>.game</code>, <code>.join</code>, <code>.startgame</code>, <code>.endgame</code>) with lobby, turn timers &amp; scoring.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<details>
+  <summary><strong>Quick Command Reference</strong></summary>
+  <br/>
+  <table>
+    <thead>
+      <tr>
+        <th align="left">Category</th>
+        <th align="left">Commands</th>
+        <th align="left">Access</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>General</strong></td>
+        <td><code>/help</code> · <code>.help</code> · <code>.menu</code> · <code>.arz</code> · <code>.price</code> · <code>50 ترون</code></td>
+        <td>Everyone</td>
+      </tr>
+      <tr>
+        <td><strong>Trade &amp; Group Info</strong></td>
+        <td><code>.check</code> · <code>.profile</code> · <code>.points [+|-]</code> · <code>.scamlist</code> · <code>.rules</code> · <code>.vaset</code> · <code>.user</code></td>
+        <td>Registered groups / Owner</td>
+      </tr>
+      <tr>
+        <td><strong>Delegated Moderation</strong></td>
+        <td><code>.warn</code> · <code>.unwarn</code> · <code>.warns</code> · <code>.rep</code> · <code>.unrep</code> · <code>+1..-5</code> · <code>.scam</code> · <code>.unscam</code></td>
+        <td>Level 1–2 Admins</td>
+      </tr>
+      <tr>
+        <td><strong>Owner Controls</strong></td>
+        <td><code>.ban</code> · <code>.mute</code> · <code>.setperm</code> · <code>.addgroup</code> · <code>.autodel</code> · <code>.antispam</code> · <code>.antiraid</code> · <code>.arz on|off</code> · <code>.imsleep</code> · <code>.loga</code> · <code>/ping</code></td>
+        <td>Owner only</td>
+      </tr>
+      <tr>
+        <td><strong>AI &amp; Media</strong></td>
+        <td><code>.gpt</code> · <code>.stt</code> · <code>.image</code> · <code>.yt</code> · <code>.ig</code> · <code>.summary</code> · <code>.sentiment</code></td>
+        <td>Mixed (see <code>/help</code>)</td>
+      </tr>
+    </tbody>
+  </table>
+</details>
+
+---
+
+## Security &amp; Hardening
+
+| Layer | Control |
+| :--- | :--- |
+| **Secrets Management** | All keys &amp; proxy settings isolated in gitignored `config.php` (`config.example.php` template committed). |
+| **SSRF Defense** | `.yt` &amp; `.ig` enforce HTTPS-only exact domain allowlists; `.image` blocks private, loopback &amp; reserved IP ranges. |
+| **DoS Protection** | `--no-playlist`, `50M` / `20MB` caps, 20s user cooldowns &amp; concurrency limits; temp files always cleaned in `finally`. |
+| **Storage Safety** | Atomic temp-file + rename JSON writes with `0600` file permissions. |
+| **OS Isolation** | Unprivileged `selfbot` user, `systemd` (`NoNewPrivileges=true`, `PrivateTmp=true`) &amp; `ufw` firewall. |
+
+See [`SECURITY.md`](SECURITY.md) for reporting guidelines.
+
+---
+
+## Quick Start &amp; Production Deployment
+
 ```bash
 git clone https://github.com/SamanAbb/Self_Bot_Telegram_WithPhp.git
 cd Self_Bot_Telegram_WithPhp
 composer install --no-dev --optimize-autoloader
 cp config.example.php config.php
-```
-Edit `config.php` with your Telegram `api_id`, `api_hash`, and `groq_key`, then authenticate once:
-```bash
-php login.php
-php bot.php
+php login.php && php bot.php
 ```
 
-### 2. Production Deployment (Ubuntu/Debian VPS + `systemd`)
+<details>
+  <summary><strong>Ubuntu / Debian VPS + <code>systemd</code> Setup</strong></summary>
+  <br/>
+
 ```bash
-sudo apt update && sudo apt install -y php-cli php-mbstring php-xml php-curl php-zip php-gmp ffmpeg yt-dlp composer
-```
-Create `/etc/systemd/system/selfbot.service` running `/usr/bin/php /opt/selfbot/bot.php` under a non-root user and enable it:
-```bash
-sudo systemctl daemon-reload
+sudo apt update && sudo apt install -y php-cli php-mbstring php-xml php-curl php-zip php-gmp ffmpeg yt-dlp composer ufw
+sudo useradd -m -s /bin/bash selfbot
+sudo chmod 600 /opt/selfbot/config.php /opt/selfbot/*.json
+sudo chmod -R 700 /opt/selfbot/session.madeline
 sudo systemctl enable --now selfbot
 ```
 
+Common service commands:
+```bash
+journalctl -u selfbot -f      # live logs
+systemctl restart selfbot     # restart service
+systemctl stop selfbot        # stop service
+```
+</details>
+
+### CI/CD Auto-Deployment
+
+Every push to `main` (outside docs/assets) runs [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
+1. **Lint:** Runs `php -l` on `bot.php`, `config.example.php`, and `login.php`.
+2. **Deploy:** Uploads updated source files via SSH secrets (`VPS_HOST`, `VPS_USER`, `VPS_PASSWORD`), installs production Composer dependencies, re-validates syntax on the VPS, and restarts `selfbot.service`.
+
 ---
 
-## CI/CD Auto-Deployment
-
-Every push to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
-1. **Lint Stage:** Validates PHP syntax across `bot.php`, `config.example.php`, and `login.php`.
-2. **Deploy Stage:** Securely uploads updated source files to `/opt/selfbot`, installs production Composer dependencies, re-validates syntax on the server, and restarts `selfbot.service`.
-
-Required GitHub Repository Secrets:
-- `VPS_HOST` — Production server IP
-- `VPS_USER` — SSH username
-- `VPS_PASSWORD` — SSH password (or key)
+<div align="center">
+  <sub>Built &amp; maintained by <a href="https://github.com/SamanAbb"><strong>Saman Abbaspoor</strong></a> · <a href="https://id16.ir">id16.ir</a> · <a href="https://t.me/SamanAbbaspoorr">@SamanAbbaspoorr</a></sub>
+</div>
