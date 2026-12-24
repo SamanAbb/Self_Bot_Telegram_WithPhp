@@ -1,0 +1,14 @@
+config.php
+session.madeline*
+test_session.madeline*
+test.php
+Ideas_formySelfBot.txt
+_*.php
+*.bak
+*.json
+!composer.json
+*.log
+*.tmp
+.env
+bin/
+vendor/

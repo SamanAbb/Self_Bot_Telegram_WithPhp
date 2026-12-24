@@ -1,0 +1,59 @@
+name: Lint & Deploy Self-Bot
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  lint:
+    name: PHP Syntax Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+
+      - name: Lint PHP files
+        run: |
+          php -l bot.php
+          php -l config.example.php
+          php -l login.php
+
+  deploy:
+    name: Deploy to Production VPS
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install sshpass
+        run: sudo apt-get update && sudo apt-get install -y sshpass
+
+      - name: Upload updated files to VPS
+        env:
+          SSHPASS: ${{ secrets.VPS_PASSWORD }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          sshpass -e scp -o StrictHostKeyChecking=no bot.php composer.json composer.lock "${VPS_USER}@${VPS_HOST}:/opt/selfbot/"
+
+      - name: Install dependencies and restart service
+        env:
+          SSHPASS: ${{ secrets.VPS_PASSWORD }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          sshpass -e ssh -o StrictHostKeyChecking=no "${VPS_USER}@${VPS_HOST}" "
+            chown selfbot:selfbot /opt/selfbot/bot.php /opt/selfbot/composer.json /opt/selfbot/composer.lock &&
+            su - selfbot -c 'cd /opt/selfbot && composer install --no-dev --optimize-autoloader --no-interaction && php -l bot.php' &&
+            systemctl restart selfbot &&
+            sleep 2 &&
+            systemctl is-active selfbot
+          "
